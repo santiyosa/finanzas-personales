@@ -172,7 +172,7 @@ class CategoriesScreen extends ConsumerWidget {
             // Switch para activar/desactivar
             Switch(
               value: category.isActive,
-              activeColor: Colors.green,
+              activeThumbColor: Colors.green,
               onChanged: (value) async {
                 try {
                   await ref.read(categoryNotifierProvider.notifier).toggleCategoryStatus(category.id!);

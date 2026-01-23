@@ -102,7 +102,7 @@ final categoryChartDataProvider =
 });
 
 class DashboardScreen extends ConsumerWidget {
-  DashboardScreen({Key? key}) : super(key: key);
+  DashboardScreen({super.key});
 
   // Formateo de montos (Pesos Colombianos)
   final NumberFormat _currencyFormatter = NumberFormat.currency(
@@ -155,7 +155,7 @@ class DashboardScreen extends ConsumerWidget {
               children: [
                 const Icon(Icons.error, size: 64, color: Colors.red),
                 const SizedBox(height: 16),
-                Text('Error al cargar datos del gráfico'),
+                const Text('Error al cargar datos del gráfico'),
                 Text('$error'),
                 ElevatedButton(
                   onPressed: () => ref.invalidate(categoryChartDataProvider),
@@ -172,7 +172,7 @@ class DashboardScreen extends ConsumerWidget {
             children: [
               const Icon(Icons.error, size: 64, color: Colors.red),
               const SizedBox(height: 16),
-              Text('Error al cargar estadísticas'),
+              const Text('Error al cargar estadísticas'),
               Text('$error'),
               ElevatedButton(
                 onPressed: () => ref.invalidate(dashboardStatsProvider),
@@ -190,26 +190,37 @@ class DashboardScreen extends ConsumerWidget {
       Map<String, dynamic> stats,
       List<PieChartSectionData> chartData,
       WidgetRef ref) {
-    return ListView(
-      padding: const EdgeInsets.all(16),
-      children: [
-        // Saludo y fecha
-        _buildHeader(),
-        const SizedBox(height: 24),
+    return SafeArea(
+      child: ListView(
+        padding: EdgeInsets.only(
+          left: 16,
+          right: 16,
+          top: 16,
+          bottom: MediaQuery.of(context).viewInsets.bottom + 
+                  MediaQuery.of(context).viewPadding.bottom + 16,
+        ),
+        children: [
+          // Saludo y fecha
+          _buildHeader(),
+          const SizedBox(height: 24),
 
-        // Estadísticas principales
-        _buildStatsSection(context, stats, chartData, ref),
+          // Estadísticas principales
+          _buildStatsSection(context, stats, chartData, ref),
 
-        const SizedBox(height: 16),
+          const SizedBox(height: 16),
 
-        // Acciones rápidas
-        _buildQuickActions(context, ref),
+          // Acciones rápidas
+          _buildQuickActions(context, ref),
 
-        const SizedBox(height: 24),
+          const SizedBox(height: 24),
 
-        // Navegación
-        _buildNavigationSection(context, ref),
-      ],
+          // Navegación
+          _buildNavigationSection(context, ref),
+          
+          // Espacio adicional para asegurar que el contenido sea completamente visible
+          const SizedBox(height: 32),
+        ],
+      ),
     );
   }
 
@@ -217,9 +228,9 @@ class DashboardScreen extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
+        const Text(
           'Tu Resumen',
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 24,
             fontWeight: FontWeight.bold,
           ),
@@ -332,11 +343,11 @@ class DashboardScreen extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
+                const Row(
                   children: [
-                    const Icon(Icons.pie_chart, color: Colors.blue),
-                    const SizedBox(width: 8),
-                    const Text(
+                    Icon(Icons.pie_chart, color: Colors.blue),
+                    SizedBox(width: 8),
+                    Text(
                       'Gastos por Categoría',
                       style: TextStyle(
                         fontSize: 18,
@@ -405,7 +416,7 @@ class DashboardScreen extends ConsumerWidget {
               size: 20,
             ),
             const SizedBox(height: 6),
-            Text(
+            const Text(
               'Préstamos Pendientes',
               style: TextStyle(
                 fontSize: 18,
@@ -422,7 +433,7 @@ class DashboardScreen extends ConsumerWidget {
                 color: Colors.orange,
               ),
             ),
-            Text(
+            const Text(
               'Dinero Prestado',
               style: TextStyle(
                 fontSize: 18,
@@ -537,7 +548,7 @@ class DashboardScreen extends ConsumerWidget {
 
   Widget _buildLoadingStats() {
     return Card(
-      child: Container(
+      child: SizedBox(
         height: 120,
         child: const Center(
           child: CircularProgressIndicator(),

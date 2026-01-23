@@ -107,7 +107,7 @@ class _CategoryFormScreenState extends ConsumerState<CategoryFormScreen> {
                 style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
               ),
               const SizedBox(height: 8),
-              Container(
+              SizedBox(
                 height: 60,
                 child: ListView.builder(
                   scrollDirection: Axis.horizontal,
@@ -147,7 +147,7 @@ class _CategoryFormScreenState extends ConsumerState<CategoryFormScreen> {
                 style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
               ),
               const SizedBox(height: 8),
-              Container(
+              SizedBox(
                 height: 120,
                 child: GridView.builder(
                   gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(

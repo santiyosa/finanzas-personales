@@ -17,35 +17,37 @@ class PaymentMethodsScreen extends ConsumerWidget {
         backgroundColor: Colors.blue,
         foregroundColor: Colors.white,
       ),
-      body: paymentMethodsAsync.when(
-        data: (paymentMethods) => _buildPaymentMethodsList(context, ref, paymentMethods),
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (error, stackTrace) => Center(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(
-                Icons.error_outline,
-                size: 64,
-                color: Colors.red[300],
-              ),
-              const SizedBox(height: 16),
-              const Text(
-                'Error al cargar medios de pago',
-                style: TextStyle(fontSize: 18),
-              ),
-              const SizedBox(height: 8),
-              Text(
-                error.toString(),
-                style: TextStyle(color: Colors.grey[600]),
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: 16),
-              ElevatedButton(
-                onPressed: () => ref.read(paymentMethodNotifierProvider.notifier).loadPaymentMethods(),
-                child: const Text('Reintentar'),
-              ),
-            ],
+      body: SafeArea(
+        child: paymentMethodsAsync.when(
+          data: (paymentMethods) => _buildPaymentMethodsList(context, ref, paymentMethods),
+          loading: () => const Center(child: CircularProgressIndicator()),
+          error: (error, stackTrace) => Center(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(
+                  Icons.error_outline,
+                  size: 64,
+                  color: Colors.red[300],
+                ),
+                const SizedBox(height: 16),
+                const Text(
+                  'Error al cargar medios de pago',
+                  style: TextStyle(fontSize: 18),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  error.toString(),
+                  style: TextStyle(color: Colors.grey[600]),
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 16),
+                ElevatedButton(
+                  onPressed: () => ref.read(paymentMethodNotifierProvider.notifier).loadPaymentMethods(),
+                  child: const Text('Reintentar'),
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -92,7 +94,13 @@ class PaymentMethodsScreen extends ConsumerWidget {
     }
 
     return ListView.builder(
-      padding: const EdgeInsets.all(16),
+      padding: EdgeInsets.only(
+        left: 16,
+        right: 16,
+        top: 16,
+        bottom: MediaQuery.of(context).viewInsets.bottom + 
+                MediaQuery.of(context).viewPadding.bottom + 16,
+      ),
       itemCount: paymentMethods.length,
       itemBuilder: (context, index) {
         final paymentMethod = paymentMethods[index];
@@ -157,7 +165,7 @@ class PaymentMethodsScreen extends ConsumerWidget {
             // Switch para activar/desactivar
             Switch(
               value: paymentMethod.isActive,
-              activeColor: Colors.green,
+              activeThumbColor: Colors.green,
               onChanged: (value) async {
                 try {
                   await ref.read(paymentMethodNotifierProvider.notifier).togglePaymentMethodStatus(paymentMethod.id!);

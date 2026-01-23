@@ -21,7 +21,7 @@ import 'package:finanzas_app/screens/loans_screen.dart'; // Para loansProvider
 
 
 class AdvancedConfigScreen extends ConsumerStatefulWidget {
-  const AdvancedConfigScreen({Key? key}) : super(key: key);
+  const AdvancedConfigScreen({super.key});
 
   @override
   ConsumerState<AdvancedConfigScreen> createState() => _AdvancedConfigScreenState();
@@ -38,35 +38,46 @@ class _AdvancedConfigScreenState extends ConsumerState<AdvancedConfigScreen> {
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
         elevation: 0,
       ),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          // Sección de Apariencia
-          _buildSectionHeader('Apariencia', Icons.palette),
-          const SizedBox(height: 8),
-          _buildThemeCard(context, ref, currentTheme),
-          
-          const SizedBox(height: 32),
-          
-          // Sección de Gestión de Datos
-          _buildSectionHeader('Gestión de Datos', Icons.storage),
-          const SizedBox(height: 8),
-          _buildDataManagementCards(context),
-          
-          const SizedBox(height: 32),
-          
-          // Sección de Aplicación
-          _buildSectionHeader('Aplicación', Icons.info),
-          const SizedBox(height: 8),
-          _buildAppInfoCards(context),
-          
-          const SizedBox(height: 32),
-          
-          // Sección de Respaldo y Exportación
-          _buildSectionHeader('Respaldo y Datos', Icons.backup),
-          const SizedBox(height: 8),
-          _buildBackupCards(context),
-        ],
+      body: SafeArea(
+        child: ListView(
+          padding: EdgeInsets.only(
+            left: 16,
+            right: 16,
+            top: 16,
+            bottom: MediaQuery.of(context).viewInsets.bottom + 
+                    MediaQuery.of(context).viewPadding.bottom + 16,
+          ),
+          children: [
+            // Sección de Apariencia
+            _buildSectionHeader('Apariencia', Icons.palette),
+            const SizedBox(height: 8),
+            _buildThemeCard(context, ref, currentTheme),
+            
+            const SizedBox(height: 32),
+            
+            // Sección de Gestión de Datos
+            _buildSectionHeader('Gestión de Datos', Icons.storage),
+            const SizedBox(height: 8),
+            _buildDataManagementCards(context),
+            
+            const SizedBox(height: 32),
+            
+            // Sección de Aplicación
+            _buildSectionHeader('Aplicación', Icons.info),
+            const SizedBox(height: 8),
+            _buildAppInfoCards(context),
+            
+            const SizedBox(height: 32),
+            
+            // Sección de Respaldo y Exportación
+            _buildSectionHeader('Respaldo y Datos', Icons.backup),
+            const SizedBox(height: 8),
+            _buildBackupCards(context),
+            
+            // Espacio adicional para asegurar que el contenido sea completamente visible
+            const SizedBox(height: 32),
+          ],
+        ),
       ),
     );
   }
@@ -423,11 +434,11 @@ class _AdvancedConfigScreenState extends ConsumerState<AdvancedConfigScreen> {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: Row(
+        title: const Row(
           children: [
-            const Icon(Icons.warning, color: Colors.red),
-            const SizedBox(width: 8),
-            const Text('Eliminar Todos los Datos'),
+            Icon(Icons.warning, color: Colors.red),
+            SizedBox(width: 8),
+            Text('Eliminar Todos los Datos'),
           ],
         ),
         content: Column(

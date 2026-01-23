@@ -22,7 +22,7 @@ final loanStatsProvider = FutureProvider<Map<String, dynamic>>((ref) async {
 });
 
 class LoansScreen extends ConsumerStatefulWidget {
-  const LoansScreen({Key? key}) : super(key: key);
+  const LoansScreen({super.key});
 
   @override
   ConsumerState<LoansScreen> createState() => _LoansScreenState();

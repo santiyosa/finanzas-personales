@@ -120,7 +120,7 @@ final filteredTransactionsProvider = FutureProvider<List<Transaction>>((ref) asy
 });
 
 class TransactionHistoryScreen extends ConsumerStatefulWidget {
-  const TransactionHistoryScreen({Key? key}) : super(key: key);
+  const TransactionHistoryScreen({super.key});
 
   @override
   ConsumerState<TransactionHistoryScreen> createState() => _TransactionHistoryScreenState();
@@ -211,43 +211,44 @@ class _TransactionHistoryScreenState extends ConsumerState<TransactionHistoryScr
           ),
         ],
       ),
-      body: Column(
-        children: [
-          // Barra de búsqueda
-          Container(
-            padding: const EdgeInsets.all(16),
-            color: Theme.of(context).colorScheme.surface,
-            child: TextField(
-              controller: _searchController,
-              decoration: InputDecoration(
-                hintText: 'Buscar por descripción...',
-                prefixIcon: const Icon(Icons.search),
-                suffixIcon: _searchController.text.isNotEmpty
-                    ? IconButton(
-                        icon: const Icon(Icons.clear),
-                        onPressed: () {
-                          _searchController.clear();
-                        },
-                      )
-                    : null,
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
+      body: SafeArea(
+        child: Column(
+          children: [
+            // Barra de búsqueda
+            Container(
+              padding: const EdgeInsets.all(16),
+              color: Theme.of(context).colorScheme.surface,
+              child: TextField(
+                controller: _searchController,
+                decoration: InputDecoration(
+                  hintText: 'Buscar por descripción...',
+                  prefixIcon: const Icon(Icons.search),
+                  suffixIcon: _searchController.text.isNotEmpty
+                      ? IconButton(
+                          icon: const Icon(Icons.clear),
+                          onPressed: () {
+                            _searchController.clear();
+                          },
+                        )
+                      : null,
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  filled: true,
+                  fillColor: Theme.of(context).colorScheme.surface,
                 ),
-                filled: true,
-                fillColor: Theme.of(context).colorScheme.background,
               ),
             ),
-          ),
 
-          // Panel de filtros
-          if (_showFilters) _buildFiltersPanel(categoriesAsync, paymentMethodsAsync),
+            // Panel de filtros
+            if (_showFilters) _buildFiltersPanel(categoriesAsync, paymentMethodsAsync),
 
-          // Resumen de filtros activos
-          if (_hasActiveFilters(filters)) _buildActiveFiltersChips(filters),
+            // Resumen de filtros activos
+            if (_hasActiveFilters(filters)) _buildActiveFiltersChips(filters),
 
-          // Lista de transacciones
-          Expanded(
-            child: transactionsAsync.when(
+            // Lista de transacciones
+            Expanded(
+              child: transactionsAsync.when(
               data: (transactions) {
                 if (transactions.isEmpty) {
                   return _buildEmptyState();
@@ -288,6 +289,7 @@ class _TransactionHistoryScreenState extends ConsumerState<TransactionHistoryScr
             ),
           ),
         ],
+      ),
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: () async {
@@ -361,7 +363,9 @@ class _TransactionHistoryScreenState extends ConsumerState<TransactionHistoryScr
               Expanded(
                 child: categoriesAsync.when(
                   data: (categories) => DropdownButtonFormField<Category>(
-                    value: filters.category,
+                    initialValue: filters.category,
+                    isExpanded: true,
+                    menuMaxHeight: 300,
                     decoration: const InputDecoration(
                       labelText: 'Categoría',
                       border: OutlineInputBorder(),
@@ -390,7 +394,12 @@ class _TransactionHistoryScreenState extends ConsumerState<TransactionHistoryScr
                               ),
                             ),
                             const SizedBox(width: 8),
-                            Text(category.nombre),
+                            Expanded(
+                              child: Text(
+                                category.nombre,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
                           ],
                         ),
                       )),
@@ -419,7 +428,9 @@ class _TransactionHistoryScreenState extends ConsumerState<TransactionHistoryScr
               Expanded(
                 child: paymentMethodsAsync.when(
                   data: (paymentMethods) => DropdownButtonFormField<PaymentMethod>(
-                    value: filters.paymentMethod,
+                    initialValue: filters.paymentMethod,
+                    isExpanded: true,
+                    menuMaxHeight: 300,
                     decoration: const InputDecoration(
                       labelText: 'Método de Pago',
                       border: OutlineInputBorder(),
@@ -431,7 +442,10 @@ class _TransactionHistoryScreenState extends ConsumerState<TransactionHistoryScr
                       ),
                       ...paymentMethods.map((method) => DropdownMenuItem(
                         value: method,
-                        child: Text(method.nombre),
+                        child: Text(
+                          method.nombre,
+                          overflow: TextOverflow.ellipsis,
+                        ),
                       )),
                     ],
                     onChanged: (paymentMethod) {
@@ -576,7 +590,7 @@ class _TransactionHistoryScreenState extends ConsumerState<TransactionHistoryScr
         leading: CircleAvatar(
           backgroundColor: transaction.category != null
               ? Color(int.parse(transaction.category!.color.replaceAll('#', '0xFF'))).withOpacity(0.2)
-              : Theme.of(context).colorScheme.surfaceVariant,
+              : Theme.of(context).colorScheme.surfaceContainerHighest,
           child: Text(
             transaction.category?.icono ?? '💰',
             style: const TextStyle(fontSize: 20),

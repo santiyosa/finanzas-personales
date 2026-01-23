@@ -8,9 +8,9 @@ class LoanFormScreen extends ConsumerStatefulWidget {
   final Loan? loan; // Para editar préstamos existentes
   
   const LoanFormScreen({
-    Key? key,
+    super.key,
     this.loan,
-  }) : super(key: key);
+  });
 
   @override
   ConsumerState<LoanFormScreen> createState() => _LoanFormScreenState();

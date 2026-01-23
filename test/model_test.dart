@@ -125,7 +125,7 @@ void main() {
           montoRestante: 25000,
           tasaInteres: 5.0,
           fechaInicio: DateTime.now(),
-          fechaVencimiento: DateTime.now().add(Duration(days: 365)),
+          fechaVencimiento: DateTime.now().add(const Duration(days: 365)),
           tipo: 'Préstamo',
           estado: 'Activo',
           createdAt: DateTime.now(),
@@ -142,11 +142,11 @@ void main() {
           montoTotal: 50000,
           montoRestante: 0,
           tasaInteres: 4.0,
-          fechaInicio: DateTime.now().subtract(Duration(days: 365)),
-          fechaVencimiento: DateTime.now().subtract(Duration(days: 30)),
+          fechaInicio: DateTime.now().subtract(const Duration(days: 365)),
+          fechaVencimiento: DateTime.now().subtract(const Duration(days: 30)),
           tipo: 'Préstamo',
           estado: 'Pagado',
-          createdAt: DateTime.now().subtract(Duration(days: 365)),
+          createdAt: DateTime.now().subtract(const Duration(days: 365)),
         );
 
         expect(loan.montoRestante, equals(0));

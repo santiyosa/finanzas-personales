@@ -9,6 +9,7 @@ import 'package:finanzas_app/repositories/transaction_repository.dart';
 import 'package:finanzas_app/providers/category_provider.dart';
 import 'package:finanzas_app/providers/payment_method_provider.dart';
 import 'package:finanzas_app/utils/date_formatter.dart';
+import 'package:finanzas_app/utils/selection_bottom_sheet.dart';
 
 // Formatter personalizado para moneda que no interfiere con el borrado
 class CurrencyInputFormatter extends TextInputFormatter {
@@ -54,9 +55,9 @@ class TransactionFormScreen extends ConsumerStatefulWidget {
   final Transaction? transaction; // Para editar transacciones existentes
   
   const TransactionFormScreen({
-    Key? key,
+    super.key,
     this.transaction,
-  }) : super(key: key);
+  });
 
   @override
   ConsumerState<TransactionFormScreen> createState() => _TransactionFormScreenState();
@@ -78,7 +79,7 @@ class _TransactionFormScreenState extends ConsumerState<TransactionFormScreen> {
   DateTime _fechaSeleccionada = DateTime.now();
   Category? _categoriaSeleccionada;
   PaymentMethod? _medioSeleccionado;
-  String _tipoSeleccionado = 'Egreso'; // Valor por defecto
+  final String _tipoSeleccionado = 'Egreso'; // Valor por defecto
   bool _isLoading = false;
 
   // Formateo de montos (Pesos Colombianos)
@@ -246,13 +247,15 @@ class _TransactionFormScreenState extends ConsumerState<TransactionFormScreen> {
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
         elevation: 0,
       ),
-      body: SingleChildScrollView(
+      body: SafeArea(
+        child: SingleChildScrollView(
         controller: _scrollController,
         padding: EdgeInsets.only(
           left: 16.0,
           right: 16.0,
           top: 16.0,
-          bottom: MediaQuery.of(context).viewInsets.bottom + 16.0,
+          bottom: MediaQuery.of(context).viewInsets.bottom + 
+                  MediaQuery.of(context).viewPadding.bottom + 16.0,
         ),
         child: Form(
           key: _formKey,
@@ -510,85 +513,91 @@ class _TransactionFormScreenState extends ConsumerState<TransactionFormScreen> {
             ],
           ),
         ),
+        ),
       ),
     );
   }
 
   Future<void> _showCategorySelector(List<Category> categories) async {
-    await showModalBottomSheet(
-      context: context,
-      builder: (context) => Container(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              'Seleccionar Categoría',
-              style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                fontWeight: FontWeight.bold,
-              ),
+    final selectedCategory = await context.showSelectionModal<Category>(
+      title: 'Seleccionar Categoría',
+      items: categories,
+      selectedItem: _categoriaSeleccionada,
+      itemBuilder: (category) => ListTile(
+        contentPadding: EdgeInsets.zero,
+        leading: Container(
+          width: 40,
+          height: 40,
+          decoration: BoxDecoration(
+            color: Color(int.parse(category.color.replaceAll('#', '0xFF'))),
+            borderRadius: BorderRadius.circular(20),
+          ),
+          child: Center(
+            child: Text(
+              category.icono,
+              style: const TextStyle(fontSize: 20),
             ),
-            const SizedBox(height: 16),
-            ...categories.map((category) => ListTile(
-              leading: Container(
-                width: 40,
-                height: 40,
-                decoration: BoxDecoration(
-                  color: Color(int.parse(category.color.replaceAll('#', '0xFF'))),
-                  borderRadius: BorderRadius.circular(20),
-                ),
-                child: Center(
-                  child: Text(
-                    category.icono,
-                    style: const TextStyle(fontSize: 20),
-                  ),
-                ),
-              ),
-              title: Text(category.nombre),
-              onTap: () {
-                setState(() {
-                  _categoriaSeleccionada = category;
-                });
-                Navigator.pop(context);
-              },
-            )).toList(),
-          ],
+          ),
+        ),
+        title: Text(
+          category.nombre,
+          style: const TextStyle(fontWeight: FontWeight.w500),
+        ),
+        subtitle: Text(
+          'Activa',
+          style: TextStyle(
+            fontSize: 12,
+            color: Colors.green[600],
+          ),
         ),
       ),
     );
+    
+    if (selectedCategory != null) {
+      setState(() {
+        _categoriaSeleccionada = selectedCategory;
+      });
+    }
   }
 
   Future<void> _showPaymentMethodSelector(List<PaymentMethod> paymentMethods) async {
-    await showModalBottomSheet(
-      context: context,
-      builder: (context) => Container(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              'Seleccionar Medio de Pago',
-              style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-            const SizedBox(height: 16),
-            ...paymentMethods.map((method) => ListTile(
-              leading: const Icon(Icons.payment),
-              title: Text(method.nombre),
-              onTap: () {
-                setState(() {
-                  _medioSeleccionado = method;
-                });
-                Navigator.pop(context);
-              },
-            )).toList(),
-          ],
+    final selectedPaymentMethod = await context.showSelectionModal<PaymentMethod>(
+      title: 'Seleccionar Medio de Pago',
+      items: paymentMethods,
+      selectedItem: _medioSeleccionado,
+      itemBuilder: (method) => ListTile(
+        contentPadding: EdgeInsets.zero,
+        leading: Container(
+          padding: const EdgeInsets.all(8),
+          decoration: BoxDecoration(
+            color: Theme.of(context).primaryColor.withOpacity(0.1),
+            borderRadius: BorderRadius.circular(8),
+          ),
+          child: Icon(
+            Icons.payment,
+            color: Theme.of(context).primaryColor,
+            size: 24,
+          ),
+        ),
+        title: Text(
+          method.nombre,
+          style: const TextStyle(fontWeight: FontWeight.w500),
+        ),
+        subtitle: Text(
+          'Activo',
+          style: TextStyle(
+            fontSize: 12,
+            color: Colors.green[600],
+          ),
         ),
       ),
     );
+    
+    if (selectedPaymentMethod != null) {
+      setState(() {
+        _medioSeleccionado = selectedPaymentMethod;
+      });
+    }
   }
 
   @override

@@ -46,7 +46,7 @@ void main() {
         );
 
         final categoryId = await CategoryRepository.create(category);
-        final createdCategory = await CategoryRepository.getById(categoryId!);
+        final createdCategory = await CategoryRepository.getById(categoryId);
         expect(createdCategory, isNotNull);
         
         createdCategory!.nombre = 'Test Actualizado';
@@ -64,7 +64,7 @@ void main() {
         );
 
         final categoryId = await CategoryRepository.create(category);
-        await CategoryRepository.delete(categoryId!);
+        await CategoryRepository.delete(categoryId);
         
         final categories = await CategoryRepository.getAll();
         expect(categories.any((c) => c.id == categoryId), isFalse);
@@ -109,8 +109,8 @@ void main() {
           descripcion: 'Test transaction',
           fecha: DateTime.now(),
           tipo: 'Egreso',
-          categoryId: categoryId!,
-          paymentMethodId: paymentMethodId!,
+          categoryId: categoryId,
+          paymentMethodId: paymentMethodId,
         );
 
         final transactionId = await TransactionRepository.create(transaction);
@@ -142,8 +142,8 @@ void main() {
           descripcion: 'Gasto 1',
           fecha: DateTime(now.year, now.month, 5),
           tipo: 'Egreso',
-          categoryId: categoryId!,
-          paymentMethodId: paymentMethodId!,
+          categoryId: categoryId,
+          paymentMethodId: paymentMethodId,
         ));
 
         await TransactionRepository.create(app.Transaction(
@@ -175,7 +175,7 @@ void main() {
           montoRestante: 100000,
           tasaInteres: 5.0,
           fechaInicio: DateTime.now(),
-          fechaVencimiento: DateTime.now().add(Duration(days: 365)),
+          fechaVencimiento: DateTime.now().add(const Duration(days: 365)),
           tipo: 'Préstamo',
           estado: 'Activo',
           createdAt: DateTime.now(),
@@ -196,7 +196,7 @@ void main() {
           montoRestante: 50000,
           tasaInteres: 5.0,
           fechaInicio: DateTime.now(),
-          fechaVencimiento: DateTime.now().add(Duration(days: 365)),
+          fechaVencimiento: DateTime.now().add(const Duration(days: 365)),
           tipo: 'Préstamo',
           estado: 'pendiente',
           createdAt: DateTime.now(),
@@ -207,11 +207,11 @@ void main() {
           montoTotal: 80000,
           montoRestante: 0,
           tasaInteres: 4.0,
-          fechaInicio: DateTime.now().subtract(Duration(days: 365)),
-          fechaVencimiento: DateTime.now().subtract(Duration(days: 30)),
+          fechaInicio: DateTime.now().subtract(const Duration(days: 365)),
+          fechaVencimiento: DateTime.now().subtract(const Duration(days: 30)),
           tipo: 'Préstamo',
           estado: 'pagado',
-          createdAt: DateTime.now().subtract(Duration(days: 365)),
+          createdAt: DateTime.now().subtract(const Duration(days: 365)),
         ));
 
         final stats = await LoanRepository.getStatistics();

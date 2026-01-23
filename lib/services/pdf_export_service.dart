@@ -309,7 +309,7 @@ class PDFExportService {
                   ),
                 ],
               );
-            }).toList(),
+            }),
           ],
         ),
       ],
@@ -376,7 +376,7 @@ class PDFExportService {
             _buildTableCell(transaction.paymentMethod?.nombre ?? 'N/A'),
             _buildTableCell(_formatCurrency(transaction.monto)),
           ],
-        )).toList(),
+        )),
       ],
     );
   }
